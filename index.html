@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CallShield — Stop Digital Arrest Scams</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --safe: #15803d;
+      --safe-bg: #f0fdf4;
+      --whatsapp: #16a34a;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      letter-spacing: 0.3px;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      background: #334155;
+      color: #fff;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #60a5fa;
+    }
+
+    .truth-banner {
+      background: var(--danger-bg);
+      border: 3px solid var(--danger);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-sms { background: #0369a1; color: #fff; }
+    .btn-copy { background: #374151; color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: #0f172a;
+      border: 2px solid var(--border);
+    }
+
+    /* Practice Call Screen */
+    .call-screen {
+      background: linear-gradient(160deg, #1e293b, #0f172a);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      position: relative;
+      text-align: center;
+    }
+    .call-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .caller-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+    .call-script {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+    .scenario-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .scenario-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .scenario-btn.active {
+      background: #3b82f6;
+      border-color: #93c5fd;
+      font-weight: 700;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--danger);
+    }
+
+    textarea, input[type="tel"] {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      margin-top: 6px;
+      font-family: inherit;
+    }
+
+    .helper-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+    .error-text {
+      font-size: 1rem;
+      color: var(--danger);
+      font-weight: 700;
+      margin: 6px 0 0;
+      display: none;
+    }
+
+    /* Risk Box */
+    .risk-box {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+    }
+    .risk-high { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .risk-medium { background: var(--warn-bg); border-color: var(--warn); color: #78350f; }
+    .risk-low { background: var(--safe-bg); border-color: var(--safe); color: #14532d; }
+    .risk-title { font-size: 1.4rem; font-weight: 800; margin: 0 0 8px; }
+    .risk-meta { font-size: 0.9rem; opacity: 0.85; margin-top: 10px; }
+
+    /* Floating Shield Button */
+    .floating-shield {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      background: #dc2626;
+      color: #fff;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(220,38,38,0.45);
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛡️ CallShield</h1>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('te', this)">తెలుగు</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Core Truth Banner -->
+    <div class="truth-banner" id="truthBanner"></div>
+
+    <!-- 1. Practice Call Screen -->
+    <div class="card">
+      <h2 id="practiceHeading"></h2>
+      <div class="call-screen">
+        <div class="scenario-tabs">
+          <button class="scenario-btn active" id="scen0Btn" onclick="selectScenario(0)"></button>
+          <button class="scenario-btn" id="scen1Btn" onclick="selectScenario(1)"></button>
+        </div>
+        <div class="call-badge" id="callBadge"></div>
+        <div class="caller-name" id="callerName"></div>
+        <div id="callerNumber" style="opacity:0.8; font-size:1rem;"></div>
+        <div class="call-script" id="callScript"></div>
+        <button class="btn btn-danger" onclick="jumpToCheck()" id="practiceShieldBtn"></button>
+      </div>
+    </div>
+
+    <!-- 2. Warning Signs & AI Check -->
+    <div class="card" id="checkSection">
+      <h2 id="checkHeading"></h2>
+      <div id="checklistContainer"></div>
+
+      <label for="callerInput" style="display:block; margin-top:14px; font-weight:700;" id="callerInputLabel"></label>
+      <textarea id="callerInput" rows="3"></textarea>
+
+      <button class="btn btn-primary" onclick="runRiskCheck()" id="checkBtn"></button>
+
+      <div id="riskBox" class="risk-box">
+        <div class="risk-title" id="riskTitle"></div>
+        <p id="riskAdvice" style="margin:6px 0; font-size:1.1rem;"></p>
+        <div class="risk-meta" id="riskMeta"></div>
+      </div>
+    </div>
+
+    <!-- 3. One-Tap Family Alert -->
+    <div class="card">
+      <h2 id="alertHeading"></h2>
+      <label for="familyPhone" style="display:block; font-weight:700;" id="familyPhoneLabel"></label>
+      <input type="tel" id="familyPhone" inputmode="tel" placeholder="9876543210" />
+      <p class="helper-text" id="phoneHelper"></p>
+      <p class="error-text" id="phoneError"></p>
+
+      <button class="btn btn-whatsapp" onclick="sendFamilyAlert('whatsapp')" id="waBtn"></button>
+      <button class="btn btn-sms" onclick="sendFamilyAlert('sms')" id="smsBtn"></button>
+      <button class="btn btn-copy" onclick="copyAlertMessage()" id="copyBtn"></button>
+      <p class="helper-text" id="sendReminder" style="font-weight:700; color:#1f2937; margin-top:10px;"></p>
+    </div>
+
+    <!-- 4. Official Helplines -->
+    <div class="card">
+      <h2 id="helpHeading"></h2>
+      <div class="helpline-grid">
+        <a class="btn btn-danger" href="tel:1930" id="btn1930"></a>
+        <a class="btn btn-outline" href="tel:14567" id="btn14567"></a>
+        <a class="btn btn-primary" href="https://cybercrime.gov.in" target="_blank" rel="noopener" id="btnPortal"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Shield Button -->
+  <button class="floating-shield" onclick="jumpToCheck()" id="floatingShieldBtn"></button>
+
+  <footer id="footerNote"></footer>
+
+  <script>
+    const i18n = {
+      en: {
+        truthBanner: "⚠️ Police, CBI, Customs, or Judges NEVER arrest anyone over a phone or video call. NEVER share OTPs, Aadhaar, or bank details.",
+        practiceHeading: "Practice Scam Call Screen",
+        scen0: "Fake Police Call",
+        scen1: "Fake Courier Call",
+        callBadge: "INCOMING PRACTICE CALL",
+        scenarios: [
+          {
+            name: "Inspector Verma (Fake CBI)",
+            num: "+91 98XXX XXXXX",
+            script: "“You are under DIGITAL ARREST for money laundering. Do NOT hang up or tell your family. Transfer money to a verification account now!”"
+          },
+          {
+            name: "Customs Officer (Fake Parcel)",
+            num: "+91 87XXX XXXXX",
+            script: "“A parcel with illegal drugs was found in your name. Stay on video call with our officer and share your bank OTP to clear your name.”"
+          }
+        ],
+        practiceShieldBtn: "🛡️ Is This a Scam? Check Now",
+        floatingShieldBtn: "🛡️ Shield Check",
+        checkHeading: "Tick Warning Signs or Type What They Said",
+        signs: [
+          "Caller said you are under 'Digital Arrest'",
+          "Caller said 'Do NOT tell family' or 'Stay on video call'",
+          "Caller asked for OTP, PIN, or bank transfer",
+          "Caller threatened police, CBI, Customs, or court action"
+        ],
+        callerInputLabel: "What did the caller say? (Optional)",
+        callerPlaceholder: "Example: They said a parcel with drugs has my Aadhaar number...",
+        checkBtn: "Check Risk Level Now",
+        checking: "Checking...",
+        riskHighTitle: "🚨 HIGH RISK — THIS IS A SCAM!",
+        riskHighAdvice: "Hang up immediately. Do NOT pay money or share any OTP. Call a trusted family member and dial 1930.",
+        riskMedTitle: "⚠️ MEDIUM RISK — BE VERY CAREFUL",
+        riskMedAdvice: "This call has suspicious signs. Hang up and talk to your family before taking any action.",
+        riskLowTitle: "✅ LOW RISK — STILL STAY ALERT",
+        riskLowAdvice: "No strong scam signs found yet, but never share OTPs, PINs, or bank details on any phone call.",
+        riskSourceAI: "Checked using server AI (/api/check)",
+        riskSourceRule: "Checked using built-in offline safety rules",
+        alertHeading: "One-Tap Alert to Family",
+        familyPhoneLabel: "Family Member's Mobile Number",
+        phoneHelper: "Enter a 10-digit Indian number (e.g., 9876543210). +91 is added automatically.",
+        phoneError: "Please enter a valid 10-digit mobile number.",
+        waBtn: "💬 Alert on WhatsApp",
+        smsBtn: "📱 Send SMS Alert",
+        copyBtn: "📋 Copy Alert Message",
+        copiedBtn: "✅ Message Copied!",
+        sendReminder: "Note: After WhatsApp or Messages opens, please tap the SEND button to deliver the alert.",
+        alertMsg: "URGENT: I just received a suspicious phone call asking about police/money/OTP. Please call me right now and help me check if it is a scam. (Sent via CallShield)",
+        helpHeading: "Official India Helplines",
+        btn1930: "📞 Call 1930 (Cybercrime Helpline)",
+        btn14567: "📞 Call 14567 (Elderline Support)",
+        btnPortal: "🌐 Open cybercrime.gov.in",
+        footerNote: "CallShield keeps any AI API key safely on the server (/api/check). If no server is connected, offline safety rules protect you automatically."
+      },
+      hi: {
+        truthBanner: "⚠️ पुलिस, CBI, कस्टम या जज कभी भी फोन या वीडियो कॉल पर किसी को गिरफ्तार नहीं करते। कभी भी OTP, आधार या बैंक जानकारी न दें।",
+        practiceHeading: "अभ्यास स्कैम कॉल स्क्रीन",
+        scen0: "नकली पुलिस कॉल",
+        scen1: "नकली कूरियर कॉल",
+        callBadge: "इनकमिंग अभ्यास कॉल",
+        scenarios: [
+          {
+            name: "इंस्पेक्टर वर्मा (नकली CBI)",
+            num: "+91 98XXX XXXXX",
+            script: "“आप मनी लॉन्ड्रिंग के मामले में डिजिटल अरेस्ट हैं। फोन मत काटिए और परिवार को मत बताइए। तुरंत पैसे ट्रांसफर करें!”"
+          },
+          {
+            name: "कस्टम अधिकारी (नकली पार्सल)",
+            num: "+91 87XXX XXXXX",
+            script: "“आपके नाम के पार्सल में ड्रग्स मिले हैं। वीडियो कॉल पर बने रहें और जांच के लिए बैंक OTP बताएं।”"
+          }
+        ],
+        practiceShieldBtn: "🛡️ क्या यह ठगी है? अभी जांचें",
+        floatingShieldBtn: "🛡️ जांचें",
+        checkHeading: "खतरे के संकेत चुनें या लिखें कि कॉलर ने क्या कहा",
+        signs: [
+          "कॉलर ने कहा कि आप 'डिजिटल अरेस्ट' में हैं",
+          "कॉलर ने कहा 'परिवार को मत बताओ' या 'वीडियो कॉल पर रहो'",
+          "कॉलर ने OTP, PIN या पैसे ट्रांसफर करने को कहा",
+          "कॉलर ने पुलिस, CBI, कस्टम या कोर्ट की धमकी दी"
+        ],
+        callerInputLabel: "कॉलर ने क्या कहा? (वैकल्पिक)",
+        callerPlaceholder: "उदाहरण: उन्होंने कहा मेरे आधार नंबर पर पार्सल पकड़ा गया है...",
+        checkBtn: "अभी खतरे की जांच करें",
+        checking: "जांच हो रही है...",
+        riskHighTitle: "🚨 बहुत ज़्यादा खतरा — यह ठगी (स्कैम) है!",
+        riskHighAdvice: "तुरंत फोन काट दें। कोई पैसा या OTP न दें। तुरंत परिवार के सदस्य को फोन करें और 1930 पर कॉल करें।",
+        riskMedTitle: "⚠️ मध्यम खतरा — सावधान रहें",
+        riskMedAdvice: "इस कॉल में संदिग्ध संकेत हैं। फोन काट दें और किसी भी कदम से पहले परिवार से बात करें।",
+        riskLowTitle: "✅ कम खतरा — फिर भी सतर्क रहें",
+        riskLowAdvice: "अभी बड़े ठगी संकेत नहीं दिखे, लेकिन कभी भी फोन पर OTP, PIN या बैंक जानकारी न दें।",
+        riskSourceAI: "सर्वर AI (/api/check) द्वारा जांचा गया",
+        riskSourceRule: "ऑफलाइन सुरक्षा नियमों द्वारा जांचा गया",
+        alertHeading: "परिवार को एक-टैप अलर्ट भेजें",
+        familyPhoneLabel: "परिवार के सदस्य का मोबाइल नंबर",
+        phoneHelper: "10 अंकों का भारतीय नंबर डालें (जैसे 9876543210)। +91 अपने आप जुड़ जाएगा।",
+        phoneError: "कृपया सही 10 अंकों का मोबाइल नंबर डालें।",
+        waBtn: "💬 WhatsApp पर अलर्ट भेजें",
+        smsBtn: "📱 SMS अलर्ट भेजें",
+        copyBtn: "📋 अलर्ट संदेश कॉपी करें",
+        copiedBtn: "✅ संदेश कॉपी हो गया!",
+        sendReminder: "ध्यान दें: WhatsApp या Messages खुलने के बाद संदेश भेजने के लिए SEND बटन दबाएं।",
+        alertMsg: "ज़रूरी सूचना: मुझे अभी एक संदिग्ध कॉल आया था जिसमें पुलिस/पैसे/OTP की बात हो रही थी। कृपया मुझे तुरंत कॉल करें। (CallShield से भेजा गया)",
+        helpHeading: "आधिकारिक भारतीय हेल्पलाइन",
+        btn1930: "📞 1930 पर कॉल करें (साइबर क्राइम हेल्पलाइन)",
+        btn14567: "📞 14567 पर कॉल करें (एल्डरलाइन सहायता)",
+        btnPortal: "🌐 cybercrime.gov.in खोलें",
+        footerNote: "CallShield किसी भी AI API कुंजी को सर्वर (/api/check) पर सुरक्षित रखता है। सर्वर न होने पर ऑफलाइन नियम अपने आप काम करते हैं।"
+      },
+      te: {
+        truthBanner: "⚠️ పోలీసులు, CBI, కస్టమ్స్ లేదా జడ్జీలు ఎప్పుడూ ఫోన్ లేదా వీడియో కాల్ ద్వారా అరెస్ట్ చేయరు. OTP, ఆధార్ లేదా బ్యాంక్ వివరాలు ఎప్పుడూ ఇవ్వకండి.",
+        practiceHeading: "ప్రాక్టీస్ స్కామ్ కాల్ స్క్రీన్",
+        scen0: "నకిలీ పోలీస్ కాల్",
+        scen1: "నకిలీ కొరియర్ కాల్",
+        callBadge: "ఇన్‌కమింగ్ ప్రాక్టీస్ కాల్",
+        scenarios: [
+          {
+            name: "ఇన్‌స్పెక్టర్ వర్మ (నకిలీ CBI)",
+            num: "+91 98XXX XXXXX",
+            script: "“మీరు మనీ లాండరింగ్ కేసులో డిజిటల్ అరెస్ట్‌లో ఉన్నారు. ఫోన్ కట్ చేయకండి, కుటుంబానికి చెప్పకండి. వెంటనే డబ్బు పంపండి!”"
+          },
+          {
+            name: "కస్టమ్స్ అధికారి (నకిలీ పార్సెల్)",
+            num: "+91 87XXX XXXXX",
+            script: "“మీ పేరుతో ఉన్న పార్సెల్‌లో డ్రగ్స్ దొరికాయి. వీడియో కాల్‌లోనే ఉండి మీ బ్యాంక్ OTP చెప్పండి.”"
+          }
+        ],
+        practiceShieldBtn: "🛡️ ఇది మోసమా? ఇప్పుడే తనిఖీ చేయండి",
+        floatingShieldBtn: "🛡️ తనిఖీ",
+        checkHeading: "హెచ్చరిక సంకేతాలను ఎంచుకోండి లేదా వారు చెప్పినది రాయండి",
+        signs: [
+          "మీరు 'డిజిటల్ అరెస్ట్'‌లో ఉన్నారని చెప్పారు",
+          "'కుటుంబానికి చెప్పకండి' లేదా 'వీడియో కాల్‌లోనే ఉండండి' అన్నారు",
+          "OTP, PIN లేదా డబ్బు పంపమని అడిగారు",
+          "పోలీసులు, CBI, కస్టమ్స్ లేదా కోర్టు పేరుతో బెదిరించారు"
+        ],
+        callerInputLabel: "కాలర్ ఏమి చెప్పారు? (ఐచ్ఛికం)",
+        callerPlaceholder: "ఉదాహరణ: నా ఆధార్
